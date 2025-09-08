@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS CI/CD Pipeline Demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <h1> AWS Pipeline</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#architecture">Architecture</a></li>
+                <li><a href="#deployment">Deployment</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Automated CI/CD Pipeline on AWS</h2>
+                <p>Complete infrastructure as code solution with Terraform, featuring S3, CloudFront, CodeCommit, CodeBuild, and CodePipeline.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary">Get Started</button>
+                    <button class="btn btn-secondary">View Documentation</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="pipeline-visual">
+                    <div class="pipeline-step">
+                        <div class="step-icon"></div>
+                        <span>CodeCommit</span>
+                    </div>
+                    <div class="pipeline-arrow"></div>
+                    <div class="pipeline-step">
+                        <div class="step-icon"></div>
+                        <span>CodeBuild</span>
+                    </div>
+                    <div class="pipeline-arrow"></div>
+                    <div class="pipeline-step">
+                        <div class="step-icon"></div>
+                        <span>Deploy</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features">
+            <div class="container">
+                <h3>Key Features</h3>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"></div>
+                        <h4>S3 + CloudFront</h4>
+                        <p>Secure static website hosting with global CDN distribution and HTTPS support.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"></div>
+                        <h4>Private Bucket</h4>
+                        <p>Private S3 bucket with CloudFront OAI/OAC for secure content delivery.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"></div>
+                        <h4>CodeCommit</h4>
+                        <p>Fully managed source control service for your code repositories.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"></div>
+                        <h4>CodeBuild</h4>
+                        <p>Fully managed build service with support for multiple languages and frameworks.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"></div>
+                        <h4>CodePipeline</h4>
+                        <p>Continuous integration and continuous deployment service for fast and reliable updates.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"></div>
+                        <h4>IAM Security</h4>
+                        <p>Least privilege access with comprehensive IAM roles and policies.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="architecture" class="architecture">
+            <div class="container">
+                <h3>Architecture Overview</h3>
+                <div class="architecture-diagram">
+                    <div class="arch-layer">
+                        <h4>Hosting Layer</h4>
+                        <div class="arch-components">
+                            <div class="arch-component">S3 Bucket</div>
+                            <div class="arch-component">CloudFront CDN</div>
+                        </div>
+                    </div>
+                    <div class="arch-layer">
+                        <h4>Source Control</h4>
+                        <div class="arch-components">
+                            <div class="arch-component">CodeCommit</div>
+                        </div>
+                    </div>
+                    <div class="arch-layer">
+                        <h4>Build & Test</h4>
+                        <div class="arch-components">
+                            <div class="arch-component">CodeBuild</div>
+                        </div>
+                    </div>
+                    <div class="arch-layer">
+                        <h4>Orchestration</h4>
+                        <div class="arch-components">
+                            <div class="arch-component">CodePipeline</div>
+                        </div>
+                    </div>
+                    <div class="arch-layer">
+                        <h4>Security & Monitoring</h4>
+                        <div class="arch-components">
+                            <div class="arch-component">IAM Roles</div>
+                            <div class="arch-component">SNS Notifications</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="deployment" class="deployment">
+            <div class="container">
+                <h3>Deployment Process</h3>
+                <div class="deployment-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Code Push</h4>
+                            <p>Developer pushes code to CodeCommit repository</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Build & Test</h4>
+                            <p>CodeBuild automatically builds and tests the application</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Deploy</h4>
+                            <p>CodePipeline deploys the built application to S3</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Distribute</h4>
+                            <p>CloudFront distributes the content globally with caching</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 AWS CI/CD Pipeline Demo. Built with Terraform and AWS.</p>
+            <div class="footer-links">
+                <a href="#">Documentation</a>
+                <a href="#">GitHub</a>
+                <a href="#">Support</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

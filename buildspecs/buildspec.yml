@@ -1,0 +1,78 @@
+# Buildspec for static website build and deployment
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - echo Logging in to Amazon ECR...
+      - echo Build started on `date`
+      - echo Building the website...
+
+  build:
+    commands:
+      - echo Build phase started on `date`
+      - echo Installing dependencies...
+      - |
+        # Install Node.js dependencies if package.json exists
+        if [ -f package.json ]; then
+          echo "Installing Node.js dependencies..."
+          npm install
+        fi
+      - |
+        # Install Python dependencies if requirements.txt exists
+        if [ -f requirements.txt ]; then
+          echo "Installing Python dependencies..."
+          pip install -r requirements.txt
+        fi
+      - |
+        # Run build commands if build script exists
+        if [ -f package.json ] && [ -n "$(npm run | grep '^  build')" ]; then
+          echo "Running npm build..."
+          npm run build
+        fi
+      - |
+        # Run custom build script if it exists
+        if [ -f build.sh ]; then
+          echo "Running custom build script..."
+          chmod +x build.sh
+          ./build.sh
+        fi
+      - echo Build phase completed on `date`
+
+  post_build:
+    commands:
+      - echo Post-build phase started on `date`
+      - echo Syncing files to S3...
+      - |
+        # Sync files to S3 bucket
+        aws s3 sync . s3://$S3_BUCKET/ \
+          --exclude "*.git*" \
+          --exclude "buildspec.yml" \
+          --exclude "*.md" \
+          --exclude "terraform/*" \
+          --exclude "modules/*" \
+          --exclude "*.tf" \
+          --exclude "*.tfvars" \
+          --exclude "*.tfstate*" \
+          --exclude ".terraform/*" \
+          --exclude "node_modules/*" \
+          --exclude "venv/*" \
+          --exclude "__pycache__/*" \
+          --exclude "*.pyc" \
+          --exclude ".DS_Store" \
+          --exclude "Thumbs.db"
+      - |
+        # Invalidate CloudFront cache if distribution ID is provided
+        if [ -n "$CLOUDFRONT_DISTRIBUTION_ID" ]; then
+          echo "Invalidating CloudFront cache..."
+          aws cloudfront create-invalidation \
+            --distribution-id $CLOUDFRONT_DISTRIBUTION_ID \
+            --paths "/*"
+        fi
+      - echo Post-build phase completed on `date`
+      - echo Build completed on `date`
+
+artifacts:
+  files:
+    - '**/*'
+  base-directory: .

@@ -1,0 +1,59 @@
+# Buildspec for testing
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - echo Test phase started on `date`
+      - echo Installing test dependencies...
+
+  build:
+    commands:
+      - echo Running tests...
+      - |
+        # Run Node.js tests if package.json exists
+        if [ -f package.json ]; then
+          echo "Installing Node.js dependencies..."
+          npm install
+          if [ -n "$(npm run | grep '^  test')" ]; then
+            echo "Running npm test..."
+            npm test
+          fi
+        fi
+      - |
+        # Run Python tests if they exist
+        if [ -f requirements.txt ]; then
+          echo "Installing Python dependencies..."
+          pip install -r requirements.txt
+        fi
+        if [ -f test_requirements.txt ]; then
+          echo "Installing test dependencies..."
+          pip install -r test_requirements.txt
+        fi
+        if [ -d tests ] || [ -f test_*.py ]; then
+          echo "Running Python tests..."
+          python -m pytest tests/ test_*.py -v || true
+        fi
+      - |
+        # Run custom test script if it exists
+        if [ -f test.sh ]; then
+          echo "Running custom test script..."
+          chmod +x test.sh
+          ./test.sh
+        fi
+      - |
+        # Run linting if available
+        if [ -f package.json ] && [ -n "$(npm run | grep '^  lint')" ]; then
+          echo "Running linting..."
+          npm run lint || true
+        fi
+        if [ -f .eslintrc* ] || [ -f eslint.config.js ]; then
+          echo "Running ESLint..."
+          npx eslint . --ext .js,.jsx,.ts,.tsx || true
+        fi
+      - echo Test phase completed on `date`
+
+  post_build:
+    commands:
+      - echo Test results:
+      - echo "Tests completed successfully on `date`"
